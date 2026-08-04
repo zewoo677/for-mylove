@@ -11,16 +11,92 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  overflow-x: hidden;
   padding: 20px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* --- KALENDER --- */
+.calendar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  text-align: center;
+  z-index: 10;
+  animation: fadeIn 0.8s ease;
+}
+
+.calendar-title {
+  color: #d63384;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.calendar-card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+  width: 300px;
+}
+
+.calendar-header h2 {
+  color: #d63384;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.day-name {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.day {
+  font-size: 0.85rem;
+  color: #444;
+  padding: 6px 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day.special-date {
+  background: #ff4d6d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px #ffe6e9, 0 0 0 6px #ff4d6d;
+  animation: pulse 1.5s infinite;
+}
+
+.calendar-hint {
+  color: #d63384;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* --- AMPLOP --- */
 .card-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 25px;
   text-align: center;
+  z-index: 10;
+  animation: fadeIn 0.8s ease;
 }
 
 .title {
@@ -29,7 +105,6 @@ body {
   font-weight: 600;
 }
 
-/* Desain Amplop Baru (Simpel & Anti-Bug) */
 .envelope {
   position: relative;
   width: 260px;
@@ -88,14 +163,14 @@ body {
   font-size: 0.95rem;
 }
 
-/* Modal Surat Pop-up */
+/* --- MODAL SURAT --- */
 .letter-modal {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
@@ -116,17 +191,44 @@ body {
   background: #ffffff;
   width: 100%;
   max-width: 340px;
-  padding: 25px 20px;
+  padding: 20px;
   border-radius: 16px;
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
   position: relative;
   transform: translateY(30px);
   transition: transform 0.4s ease;
-  text-align: left;
+  text-align: center;
 }
 
 .letter-modal.active .letter-card {
   transform: translateY(0);
+}
+
+.page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page.active {
+  display: flex;
+  animation: fadeIn 0.4s ease;
+}
+
+.profile-photo {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 10px auto;
+  border-radius: 50%;
+  border: 3px solid #ff85a2;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(214, 51, 132, 0.2);
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .close-btn {
@@ -138,48 +240,80 @@ body {
   font-size: 1.8rem;
   color: #aaa;
   cursor: pointer;
+  z-index: 10;
 }
 
 .letter-card h2 {
   color: #d63384;
-  font-size: 1.2rem;
-  margin-bottom: 15px;
-  padding-right: 20px;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
 }
 
 .letter-body {
-  max-height: 60vh;
+  max-height: 40vh;
   overflow-y: auto;
+  text-align: left;
+  padding-right: 5px;
+  margin-bottom: 15px;
 }
 
 .letter-body p {
   color: #444;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 10px;
 }
 
-/* Partikel Hati */
-.heart-particle {
-  position: absolute;
-  font-size: 20px;
+.next-btn, .back-btn {
+  background: #ff5c8a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(255, 92, 138, 0.3);
+}
+
+.next-btn:hover, .back-btn:hover {
+  background: #d63384;
+  transform: scale(1.03);
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+/* --- ANIMASI EMOJI TURUN --- */
+.falling-emoji {
+  position: fixed;
+  top: -40px;
+  font-size: 24px;
   pointer-events: none;
-  animation: floatUp 3s linear forwards;
-  z-index: 101;
+  animation: fallDown linear forwards;
+  z-index: 999;
+}
+
+@keyframes fallDown {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.15); }
-}
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) scale(0.8);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-100vh) rotate(360deg);
-    opacity: 0;
-  }
 }
