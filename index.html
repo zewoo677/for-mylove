@@ -8,10 +8,72 @@
 </head>
 <body>
 
-  <div class="card-container">
+  <!-- HALAMAN 1: KALENDER -->
+  <div class="calendar-container" id="calendarSection">
+    <h1 class="calendar-title">Special Day in August ✨</h1>
+    
+    <div class="calendar-card">
+      <div class="calendar-header">
+        <h2>Agustus 2026</h2>
+      </div>
+      
+      <div class="calendar-grid">
+        <div class="day-name">Min</div>
+        <div class="day-name">Sen</div>
+        <div class="day-name">Sel</div>
+        <div class="day-name">Rab</div>
+        <div class="day-name">Kam</div>
+        <div class="day-name">Jum</div>
+        <div class="day-name">Sab</div>
+
+        <!-- Tanggal-tanggal (Agustus 2026 mulai hari Sabtu) -->
+        <div class="day empty"></div>
+        <div class="day empty"></div>
+        <div class="day empty"></div>
+        <div class="day empty"></div>
+        <div class="day empty"></div>
+        <div class="day empty"></div>
+        <div class="day">1</div>
+        <div class="day">2</div>
+        <div class="day">3</div>
+        <div class="day">4</div>
+        <div class="day special-date" id="specialDate">5</div>
+        <div class="day">6</div>
+        <div class="day">7</div>
+        <div class="day">8</div>
+        <div class="day">9</div>
+        <div class="day">10</div>
+        <div class="day">11</div>
+        <div class="day">12</div>
+        <div class="day">13</div>
+        <div class="day">14</div>
+        <div class="day">15</div>
+        <div class="day">16</div>
+        <div class="day">17</div>
+        <div class="day">18</div>
+        <div class="day">19</div>
+        <div class="day">20</div>
+        <div class="day">21</div>
+        <div class="day">22</div>
+        <div class="day">23</div>
+        <div class="day">24</div>
+        <div class="day">25</div>
+        <div class="day">26</div>
+        <div class="day">27</div>
+        <div class="day">28</div>
+        <div class="day">29</div>
+        <div class="day">30</div>
+        <div class="day">31</div>
+      </div>
+    </div>
+
+    <p class="calendar-hint">Klik tanggal yang dilingkari ya! 💖</p>
+  </div>
+
+  <!-- HALAMAN 2: AMPLOP (Sembunyi dulu) -->
+  <div class="card-container hidden" id="envelopeSection">
     <h1 class="title">Ada pesan spesial buat kamu... ✨</h1>
 
-    <!-- Amplop -->
     <div class="envelope" id="envelope">
       <div class="envelope-flap"></div>
       <div class="envelope-back"></div>
@@ -21,27 +83,54 @@
     <p class="click-hint" id="hint">Klik amplopnya untuk membuka 💌</p>
   </div>
 
-  <!-- Modal Surat (Muncul Saat Amplop Diklik) -->
+  <!-- Pop-up Surat Interaktif -->
   <div class="letter-modal" id="letterModal">
     <div class="letter-card">
       <button class="close-btn" id="closeBtn">&times;</button>
-      <h2>Selamat Ulang Tahun, Sayang! 🎉❤️</h2>
-      <div class="letter-body">
-        <p>Di hari yang spesial ini, aku cuma mau bilang terima kasih sudah hadir dan mewarnai hari-hariku.</p>
+      
+      <!-- HALAMAN SURAT 1 -->
+      <div class="page active" id="page1">
+        <div class="profile-photo">
+          <img src="foto.jpg" alt="Foto Pacar">
+        </div>
+
+        <h2>Selamat Ulang Tahun, Sayang! 🎉❤️</h2>
+        
         <div class="letter-body">
-  <p>Aku mungkin belum bisa menjadi orang yang sempurna, tetapi aku akan selalu berusaha menjadi seseorang yang bisa menemanimu dalam suka maupun duka. Terima kasih karena telah menjadi bagian terindah dalam hidupku.</p>
-  <p>Selamat ulang tahun, cintaku. Semoga kita bisa terus membuat kenangan indah bersama. Aku sayang kamu, hari ini, besok, dan seterusnya. ❤️</p>
-        <p>Semoga di usia yang baru ini, kamu makin bahagia, sehat selalu, dan semua impianmu satu per satu bisa tercapai. Aku akan selalu ada di sini buat dukung kamu.</p>
-        <p>Nikmati harimu ya! <i>I love you so much!</i> 💖</p>
+          <p>Di hari yang spesial ini, aku cuma mau bilang terima kasih sudah hadir dan mewarnai hari-hariku.</p>
+          <p>Aku mungkin belum bisa menjadi orang yang sempurna, tetapi aku akan selalu berusaha menjadi seseorang yang bisa menemanimu dalam suka maupun duka. Terima kasih karena telah menjadi bagian terindah dalam hidupku.</p>
+          <p>Selamat ulang tahun, cintaku. Semoga kita bisa terus membuat kenangan indah bersama. Aku sayang kamu, hari ini, besok, dan seterusnya. ❤️</p>
+          <p>Semoga di usia kamu yang baru ini, kamu makin bahagia, sehat selalu, dan semua impianmu satu per satu bisa tercapai.</p>
+          <p>Nikmati harimu ya! <i>I love you so much!</i> 💖</p>
+        </div>
+
+        <button class="next-btn" id="toPage2">Lanjut ke Halaman 2 ➡️</button>
       </div>
+
+      <!-- HALAMAN SURAT 2 -->
+      <div class="page" id="page2">
+        <h2>My Wish For You ✨</h2>
+        
+        <div class="letter-body">
+          <p>🎈 <b>Semoga selalu dikelilingi kebahagiaan</b> dan orang-orang yang sayang sama kamu.</p>
+          <p>🌸 <b>Jangan pernah ragu sama kemampuan diri sendiri</b>, kamu itu hebat banget!</p>
+          <p>🎁 <b>Ingat ya,</b> kalau kamu capek atau butuh sandaran, aku bakal selalu ada di sini buat kamu.</p>
+          <br>
+          <p style="text-align: center; font-weight: bold; color: #d63384;">Give me a big warm hug when you see this! 🤗❤️</p>
+        </div>
+
+        <div class="button-group">
+          <button class="back-btn" id="toPage1">⬅️ Kembali</button>
+        </div>
+      </div>
+
     </div>
   </div>
 
   <!-- Musik Latar -->
-<audio id="bg-music" loop>
-  <source src="malcolm.mp3" type="audio/mpeg">
-</audio>
-
+  <audio id="bg-music" loop>
+    <source src="malcolm.mp3" type="audio/mpeg">
+  </audio>
 
   <script src="script.js"></script>
 </body>
