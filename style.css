@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffe6e9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  text-align: center;
+}
+
+.title {
+  color: #d63384;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Desain Amplop Baru (Simpel & Anti-Bug) */
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  background-color: #ff5c8a;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(214, 51, 132, 0.3);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.envelope-back {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 130px solid #ff7096;
+  border-right: 130px solid #ff7096;
+  border-bottom: 90px solid #ff85a2;
+  border-top: 80px solid transparent;
+  bottom: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 95px solid #f75c82;
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.heart-seal {
+  font-size: 2rem;
+  z-index: 2;
+  animation: pulse 1.5s infinite;
+}
+
+.click-hint {
+  color: #d63384;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* Modal Surat Pop-up */
+.letter-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 100;
+  padding: 20px;
+}
+
+.letter-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 340px;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  transform: translateY(30px);
+  transition: transform 0.4s ease;
+  text-align: left;
+}
+
+.letter-modal.active .letter-card {
+  transform: translateY(0);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.letter-card h2 {
+  color: #d63384;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  padding-right: 20px;
+}
+
+.letter-body {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.letter-body p {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Partikel Hati */
+.heart-particle {
+  position: absolute;
+  font-size: 20px;
+  pointer-events: none;
+  animation: floatUp 3s linear forwards;
+  z-index: 101;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
